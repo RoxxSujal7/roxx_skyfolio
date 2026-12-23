@@ -23,13 +23,14 @@ Interactive diagram: [`docs/architecture.html`](docs/architecture.html) · Sourc
 ## Features
 
 - **Interactive hero & scroll descent** — Draggable yo-yo spring physics, scroll-driven character descent, SVG flight-path experience timeline, and a footer Dino runner game.
-- **Native UI enhancements** — Zero-dependency `⌘K` / `Ctrl+K` quick navigation palette, right-edge `scaleY` scroll progress rail (hidden under `prefers-reduced-motion`), one-click copy-email button, and a print-friendly [`/resume`](app/resume/page.tsx) page sourced directly from [`content/portfolio.ts`](content/portfolio.ts).
-- **Project postcard dialogs** — Accessible native `<dialog>` previews with full feature lists plus Live and Source links.
-- **SEO & platform files** — Native Next.js routes for [`/robots.txt`](app/robots.ts), [`/sitemap.xml`](app/sitemap.ts), [`/manifest.webmanifest`](app/manifest.ts), static [`/llms.txt`](public/llms.txt), and a `1200×630` OpenGraph/Twitter preview ([`public/og.png`](public/og.png)).
+- **Native UI enhancements** — Zero-dependency `⌘K` / `Ctrl+K` quick navigation palette (ArrowUp/ArrowDown wrap, Enter open, Escape focus return, live announcements), right-edge `scaleY` scroll progress rail (hidden under `prefers-reduced-motion`), one-click copy-email button, and a print-friendly [`/resume`](app/resume/page.tsx) page with a 1-page A4 PDF download ([`public/Sujal-Kumar-Resume.pdf`](public/Sujal-Kumar-Resume.pdf)) sourced from [`content/portfolio.ts`](content/portfolio.ts).
+- **Project postcards & case studies** — Accessible native `<dialog>` previews linking to statically generated case study pages at [`/work/[id]`](app/work/%5Bid%5D/page.tsx) (`ambedkar-archive`, `udaan-2026`, `technoriti-27`).
+- **Custom 404 page** — Interactive [`DriftSpace404`](app/not-found.tsx) page featuring a Three.js 3D tether, draggable astronaut physics, visor glint shader, starfield, reduced-motion support, and SVG fallback.
+- **SEO, GEO & security** — Native Next.js routes for [`/robots.txt`](app/robots.ts), [`/sitemap.xml`](app/sitemap.ts) (including case studies), [`/manifest.webmanifest`](app/manifest.ts), static [`/llms.txt`](public/llms.txt), per-route canonicals, `Person` JSON-LD on `/`, a `1200×630` OpenGraph/Twitter preview ([`public/og.png`](public/og.png)), and baseline HTTP security headers (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`).
 
 ## Tech Stack
 
-Built with Next.js 16 (Turbopack), React 19, TypeScript, vanilla CSS, and GSAP — zero database, zero Tailwind, zero extra runtime libraries.
+Built with Next.js 16 (Turbopack), React 19, TypeScript, vanilla CSS, GSAP, and Three.js (404 page only) — zero database, zero Tailwind.
 
 ## Run Locally
 
@@ -46,10 +47,13 @@ Open [http://127.0.0.1:3000](http://127.0.0.1:3000). On Windows PowerShell, use 
 
 ## Verification
 
+Runs automatically in GitHub Actions CI on pushes and pull requests to `main`:
+
 ```sh
 npm run lint
 npm run typecheck
 npm run build
+npm run test:e2e
 ```
 
 ## Deploy (Vercel)
@@ -58,4 +62,4 @@ Import [`RoxxSujal7/roxx_skyfolio`](https://github.com/RoxxSujal7/roxx_skyfolio)
 
 1. Set `NEXT_PUBLIC_SITE_URL` in your Vercel environment variables (defaults to `https://roxx-skyfolio.vercel.app` in [`content/portfolio.ts`](content/portfolio.ts)).
 2. Swap in your own character artwork in `public/images/character-*.webp` (recalibrating coordinates in [`components/descent/fall-artwork.ts`](components/descent/fall-artwork.ts) if silhouettes change).
-3. Switch `noindex, nofollow` to `index, follow` in [`app/layout.tsx`](app/layout.tsx) and update `X-Robots-Tag` in [`next.config.ts`](next.config.ts). The `/portfolio` → `/` permanent redirect stays configured in [`next.config.ts`](next.config.ts).
+3. Switch `noindex, nofollow` to `index, follow` in [`app/layout.tsx`](app/layout.tsx), [`app/resume/page.tsx`](app/resume/page.tsx), [`app/work/[id]/page.tsx`](app/work/%5Bid%5D/page.tsx), and update `X-Robots-Tag` in [`next.config.ts`](next.config.ts) (keep `noindex` on [`app/not-found.tsx`](app/not-found.tsx)). The `/portfolio` → `/` permanent redirect stays configured in [`next.config.ts`](next.config.ts).
