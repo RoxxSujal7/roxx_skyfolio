@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Fragment } from "react";
 import { experience, profile, projects } from "../../content/portfolio";
 import { PrintResumeButton } from "./print-button";
 
@@ -13,7 +14,10 @@ export default function ResumePage() {
     <main className="resume-page">
       <div className="resume-toolbar">
         <Link href="/" className="resume-back">← Portfolio</Link>
-        <PrintResumeButton />
+        <div className="resume-actions">
+          <a href="/Sujal-Kumar-Resume.pdf" download className="resume-download-link">Download PDF</a>
+          <PrintResumeButton />
+        </div>
       </div>
 
       <article className="resume-sheet">
@@ -59,7 +63,12 @@ export default function ResumePage() {
                 </ul>
               ) : null}
               <p className="resume-meta">
-                {project.links.map((l) => l.href).join(" · ")}
+                {project.links.map((l, i) => (
+                  <Fragment key={l.href}>
+                    {i > 0 && " · "}
+                    <a href={l.href} target="_blank" rel="noreferrer">{l.href}</a>
+                  </Fragment>
+                ))}
               </p>
             </div>
           ))}
