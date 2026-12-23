@@ -82,3 +82,61 @@ test("resume PDF loads", async ({ request }) => {
   const body = await response.body();
   expect(body.subarray(0, 5).toString("latin1")).toBe("%PDF-");
 });
+
+const caseStudies = [
+  { id: "ambedkar-archive", title: "Ambedkar Archive" },
+  { id: "udaan-2026", title: "UDAAN 2026" },
+  { id: "technoriti-27", title: "TECHNORITI '27" },
+] as const;
+
+for (const study of caseStudies) {
+  for (const vp of viewports) {
+    test(`case study /work/${study.id} loads with no overflow at ${vp.name} (${vp.width}px)`, async ({ page }) => {
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      const res = await page.goto(`/work/${study.id}`);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator("h1")).toContainText(study.title);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth > window.innerWidth,
+      );
+      expect(overflow).toBe(false);
+    });
+  }
+}
+
+test("project dialog links to its case study and back link works", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  const firstCard = page.locator(".postcard").first();
+  await firstCard.scrollIntoViewIfNeeded();
+  await firstCard.click();
+
+  const dialog = page.locator(".project-dialog[open]");
+  await expect(dialog).toBeVisible();
+  const caseLink = dialog.getByRole("link", { name: "Read case study" });
+  await expect(caseLink).toBeVisible();
+  await caseLink.click();
+
+  await expect(page).toHaveURL(/\/work\/ambedkar-archive$/);
+  await expect(page.locator("h1")).toContainText("Ambedkar Archive");
+
+  const backLink = page.getByRole("link", { name: /Selected work/i });
+  await backLink.focus();
+  await expect(backLink).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/\/#work$/);
+});
+
+test("sitemap includes case studies and all internal links resolve", async ({ request }) => {
+  const res = await request.get("/sitemap.xml");
+  expect(res.status()).toBe(200);
+  const xml = await res.text();
+  for (const study of caseStudies) {
+    expect(xml).toContain(`/work/${study.id}`);
+  }
+  for (const path of ["/", "/resume", "/work/ambedkar-archive", "/work/udaan-2026", "/work/technoriti-27"]) {
+    const check = await request.get(path);
+    expect(check.status()).toBe(200);
+  }
+});

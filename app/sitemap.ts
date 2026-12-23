@@ -1,19 +1,21 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "../content/portfolio";
+import { projects, siteUrl } from "../content/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: siteUrl,
       lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
     },
     {
       url: `${siteUrl}/resume`,
       lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.7,
     },
+    ...projects
+      .filter((p) => p.caseStudy)
+      .map((p) => ({
+        url: `${siteUrl}/work/${p.id}`,
+        lastModified: new Date(),
+      })),
   ];
 }

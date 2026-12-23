@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import type { Project } from "../../content/portfolio";
 import { Icon } from "../shared/icon";
@@ -136,6 +137,9 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
                 </ul>
               ) : null}
               <div className="project-links">
+                {selection.project.caseStudy ? (
+                  <Link href={`/work/${selection.project.id}`} onClick={close}>Read case study</Link>
+                ) : null}
                 {selection.project.links.map(({ label, href }) => (
                   <a href={href} key={href} target="_blank" rel="noreferrer">{label} <Icon name="diagonal" /></a>
                 ))}
@@ -158,6 +162,7 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
                   {project.features.map((feature) => <li key={feature}>{feature}</li>)}
                 </ul>
               ) : null}
+              {project.caseStudy ? <Link href={`/work/${project.id}`}>Read case study</Link> : null}
               {project.links.map(({ label, href }) => <a href={href} key={href}>{label}</a>)}
               {!project.links.length && <span>Private project</span>}
             </li>
