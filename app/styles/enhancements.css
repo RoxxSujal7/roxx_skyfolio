@@ -140,6 +140,7 @@
   font-size: 14px;
   font-weight: 500;
 }
+.cmd-list li[aria-selected="true"] a,
 .cmd-list a:hover,
 .cmd-list a:focus-visible {
   background: #e9f2fb;
