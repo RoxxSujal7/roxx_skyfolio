@@ -56,6 +56,7 @@ export default function ResumePage() {
                 <h3>{project.name}</h3>
                 <span>{project.category}</span>
               </div>
+              {project.role ? <p className="resume-place">{project.role}</p> : null}
               <p>{project.description}</p>
               {project.features?.length ? (
                 <ul>

@@ -8,12 +8,12 @@
 
 ## Projects
 
-- [Ambedkar Archive](https://ambedkar-archive.vercel.app/) ([Source](https://github.com/RoxxSujal7/brsih2026)): Searchable archive of Dr. B. R. Ambedkar's writings with a Gemini AI research assistant and English, Hindi, and Marathi voice input/read-aloud. Built with Node.js, Express, and MongoDB.
-- [UDAAN 2026](https://roxx-udaan-bce.pages.dev/) ([Source](https://github.com/RoxxSujal7/roxx-udaan-bce)): Sports and cultural fest website with 12 events, 3 esports titles, six-step registration, championship results, gallery, archive, and password-protected admin dashboard. Built solo with JavaScript, React islands, Supabase, and Cloudflare Pages.
-- [TECHNORITI '27](https://technoritibce.in/) ([Source](https://github.com/RoxxSujal7/roxx-bce-technoriti)): Tech fest portal with 26 competitions across 5 categories, four-step registration, UPI payment verification, QR entry passes, multi-checkpoint attendance scanning, and MFA-protected role-based admin access. Built with React, TypeScript, and Supabase (15 Edge Functions).
+- [Ambedkar Archive](https://ambedkar-archive.vercel.app/) ([Source](https://github.com/RoxxSujal7/brsih2026)): Searchable archive of Dr. B. R. Ambedkar's writings with a Gemini AI research assistant and English, Hindi, and Marathi voice input/read-aloud. Sole Developer — independently designed and built the frontend, Node.js/Express API, MongoDB database, AI assistant, and voice interface.
+- [UDAAN 2026](https://roxx-udaan-bce.pages.dev/) ([Source](https://github.com/RoxxSujal7/roxx-udaan-bce)): Sports and cultural fest website with 12 events, 3 esports titles, six-step registration, championship results, gallery, archive, and password-protected admin dashboard. Sole Developer — independently designed and built the frontend, React islands, Cloudflare Pages Functions API, and Supabase database.
+- [TECHNORITI '27](https://technoritibce.in/) ([Source](https://github.com/RoxxSujal7/roxx-bce-technoriti)): Tech fest portal (in progress) with 26 competitions across 5 categories, four-step registration, UPI payment verification, QR entry passes, multi-checkpoint attendance scanning, and MFA-protected role-based admin access. Owner & Main Developer, with one contributor. Built with React, TypeScript, and Supabase (15 Edge Functions).
 
 ## Experience
 
 - Nov 2026 – Present: Owner & Main Developer, TECHNORITI '27, Bhagalpur College of Engineering — Building registration, payment verification and QR check-in for the February 2027 fest, with one contributor. (React, TypeScript, Supabase)
-- Nov 2026: Solo Developer, UDAAN 2026, Bhagalpur College of Engineering — Built and deployed the fest website, registration form and admin dashboard. (JavaScript, React, Supabase, Cloudflare)
+- Nov 2026: Sole Developer, UDAAN 2026, Bhagalpur College of Engineering — Independently designed and built the fest website, registration form, API and admin dashboard. (JavaScript, React, Supabase, Cloudflare)
 - Dec 2025 – Jan 2026: Intern, Centre of Excellence, Government Women ITI (TATA Technologies) — Report on IoT architecture and microcontroller programming. (IoT, Microcontrollers)

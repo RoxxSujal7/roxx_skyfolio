@@ -2,6 +2,7 @@ export type Project = {
   id: string;
   name: string;
   category: string;
+  role?: string;
   color: "yellow" | "blue" | "accent";
   description: string;
   features?: readonly string[];
@@ -30,6 +31,7 @@ export const projects: readonly Project[] = [
     id: "ambedkar-archive",
     name: "Ambedkar Archive",
     category: "AI Web Platform",
+    role: "Sole Developer: frontend, API, database, AI assistant and voice interface",
     color: "yellow",
     description: "A searchable archive of Ambedkar’s writings, with AI and voice.",
     features: [
@@ -54,6 +56,7 @@ export const projects: readonly Project[] = [
     id: "udaan-2026",
     name: "UDAAN 2026",
     category: "Fest Website",
+    role: "Sole Developer: frontend, React islands, API and database",
     color: "blue",
     description: "A sports and cultural fest website with registration and results, built solo.",
     features: [
@@ -79,6 +82,7 @@ export const projects: readonly Project[] = [
     id: "technoriti-27",
     name: "TECHNORITI '27",
     category: "Tech Fest Portal",
+    role: "Owner & Main Developer, with one contributor (in progress)",
     color: "accent",
     description: "A tech fest portal for registration, payments and event-day check-in.",
     features: [
@@ -88,7 +92,6 @@ export const projects: readonly Project[] = [
       "QR entry passes and attendance scanning for gate, events, mess and hostel",
       "Role-based admin access with MFA",
       "Built with React, TypeScript and Supabase (15 Edge Functions)",
-      "Owner and main developer, with one contributor",
     ],
     image: {
       src: "/images/projects/technoriti-27.webp",
@@ -113,9 +116,9 @@ export const experience = [
   },
   {
     period: "Nov 2026",
-    title: "Solo Developer",
+    title: "Sole Developer",
     place: "UDAAN 2026, Bhagalpur College of Engineering",
-    detail: "Built and deployed the fest website, registration form and admin dashboard",
+    detail: "Independently designed and built the fest website, registration form, API and admin dashboard",
     skills: ["JavaScript", "React", "Supabase", "Cloudflare"],
   },
   {

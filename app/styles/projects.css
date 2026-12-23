@@ -226,7 +226,15 @@ html:has(.project-dialog[open]) { overflow: hidden; }
   line-height: .98;
 }
 
-.project-detail-copy > p:not(.postcard-category) {
+.project-role {
+  margin-top: 10px;
+  color: #19364d;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.project-detail-copy > p:not(.postcard-category):not(.project-role) {
   margin-top: 14px;
   color: #3c5264;
   line-height: 1.45;

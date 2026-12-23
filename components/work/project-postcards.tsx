@@ -126,6 +126,7 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
             <div className="project-detail-copy">
               <p className="postcard-category">{selection.project.category}</p>
               <h3 id="project-detail-title">{selection.project.name}</h3>
+              {selection.project.role ? <p className="project-role">{selection.project.role}</p> : null}
               <p>{selection.project.description}</p>
               {selection.project.features?.length ? (
                 <ul className="project-features">
@@ -150,6 +151,7 @@ export function ProjectPostcards({ projects }: { projects: readonly Project[] })
           {projects.map((project) => (
             <li key={project.id}>
               <h3>{project.name}</h3>
+              {project.role ? <p>{project.role}</p> : null}
               <p>{project.description}</p>
               {project.features?.length ? (
                 <ul>
