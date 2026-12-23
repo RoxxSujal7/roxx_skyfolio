@@ -4,6 +4,16 @@ I’m Sujal Kumar, an Electronics & Communication Engineering student at Bhagalp
 
 Find me on [GitHub](https://github.com/RoxxSujal7) or [LinkedIn](https://www.linkedin.com/in/sujalroxx7/), or email me at [sujalsah9@gmail.com](mailto:sujalsah9@gmail.com).
 
+## Homepage Preview
+
+![Sujal Kumar Portfolio Homepage](docs/homepage-preview.png)
+
+## Architecture
+
+Interactive diagram: [`docs/architecture.html`](docs/architecture.html) · Source spec: [`docs/architecture.json`](docs/architecture.json)
+
+![Sujal Kumar Portfolio Architecture](docs/architecture-preview.png)
+
 ## Featured Projects
 
 - **[Ambedkar Archive](https://ambedkar-archive.vercel.app/)** ([Source](https://github.com/RoxxSujal7/brsih2026)) — Searchable archive of Dr. B. R. Ambedkar’s writings with a Gemini AI research assistant and English, Hindi, and Marathi voice support.

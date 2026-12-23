@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Sujal Kumar Portfolio — Architecture",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "viewBox": [1280, 660]
+  },
+  "layout": {
+    "mode": "grid",
+    "origin": [85, 85],
+    "cols": 3,
+    "gapX": 170,
+    "gapY": 115,
+    "cellW": 210,
+    "cellH": 70
+  },
+  "components": [
+    {
+      "id": "visitor",
+      "type": "external",
+      "label": "Visitor Browser",
+      "sublabel": "Desktop, mobile, reduced motion",
+      "size": [210, 70],
+      "row": 0,
+      "col": 0
+    },
+    {
+      "id": "app_shell",
+      "type": "frontend",
+      "label": "Next.js App Shell",
+      "sublabel": "app/layout.tsx & page.tsx",
+      "tag": "Static SSR",
+      "size": [210, 70],
+      "row": 0,
+      "col": 1
+    },
+    {
+      "id": "content",
+      "type": "database",
+      "label": "Portfolio Data",
+      "sublabel": "content/portfolio.ts",
+      "size": [210, 70],
+      "row": 0,
+      "col": 2
+    },
+    {
+      "id": "hero",
+      "type": "frontend",
+      "label": "Hero & Yo-Yo",
+      "sublabel": "components/hero/",
+      "size": [210, 70],
+      "row": 1,
+      "col": 0
+    },
+    {
+      "id": "work",
+      "type": "frontend",
+      "label": "About & Work",
+      "sublabel": "components/about/ & work/",
+      "size": [210, 70],
+      "row": 1,
+      "col": 1
+    },
+    {
+      "id": "experience",
+      "type": "frontend",
+      "label": "Experience & Contact",
+      "sublabel": "experience/ & contact/",
+      "size": [210, 70],
+      "row": 1,
+      "col": 2
+    },
+    {
+      "id": "assets",
+      "type": "cloud",
+      "label": "Public Assets",
+      "sublabel": "public/images/ & fonts/",
+      "size": [210, 70],
+      "row": 2,
+      "col": 0
+    },
+    {
+      "id": "descent",
+      "type": "backend",
+      "label": "Descent Canvas",
+      "sublabel": "falling-character.tsx",
+      "size": [210, 70],
+      "row": 2,
+      "col": 1
+    },
+    {
+      "id": "motion",
+      "type": "security",
+      "label": "Motion & Config",
+      "sublabel": "GSAP 3.15 & next.config.ts",
+      "size": [210, 70],
+      "row": 2,
+      "col": 2
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "One-Page Static Portfolio (Next.js 16 + React 19)",
+      "wraps": ["app_shell", "hero", "work", "experience", "descent"],
+      "pad": 24
+    }
+  ],
+  "connections": [
+    {
+      "from": "visitor",
+      "to": "app_shell",
+      "label": "HTTP GET /",
+      "variant": "emphasis"
+    },
+    {
+      "from": "content",
+      "to": "app_shell",
+      "label": "profile, projects, experience"
+    },
+    {
+      "from": "app_shell",
+      "to": "hero",
+      "label": "renders"
+    },
+    {
+      "from": "app_shell",
+      "to": "work",
+      "label": "renders",
+      "labelDy": 24
+    },
+    {
+      "from": "app_shell",
+      "to": "experience",
+      "label": "renders"
+    },
+    {
+      "from": "assets",
+      "to": "hero",
+      "label": "portrait & clouds"
+    },
+    {
+      "from": "work",
+      "to": "descent",
+      "label": "section timing",
+      "variant": "dashed",
+      "labelDy": 24
+    },
+    {
+      "from": "motion",
+      "to": "descent",
+      "label": "scroll & reduced motion"
+    },
+    {
+      "from": "motion",
+      "to": "experience",
+      "label": "route reveal"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Stack & Hosting",
+      "items": [
+        "Next.js 16.5 (Turbopack) static prerender",
+        "React 19.3, TypeScript 5.9, CSS",
+        "Zero database or runtime env vars"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Motion & Interaction",
+      "items": [
+        "Interactive yo-yo drag spring physics",
+        "GSAP letter sweep + scroll SVG flight path",
+        "Full prefers-reduced-motion support"
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Delivery Safeguards",
+      "items": [
+        "noindex, nofollow header & metadata",
+        "/portfolio permanent redirect to /",
+        "Dino runner high score in localStorage"
+      ]
+    }
+  ]
+}
