@@ -20,9 +20,16 @@ Interactive diagram: [`docs/architecture.html`](docs/architecture.html) · Sourc
 - **[UDAAN 2026](https://roxx-udaan-bce.pages.dev/)** ([Source](https://github.com/RoxxSujal7/roxx-udaan-bce)) — Sports and cultural fest website with six-step registration, championship results, gallery, archive, and admin dashboard, built solo.
 - **[TECHNORITI '27](https://technoritibce.in/)** ([Source](https://github.com/RoxxSujal7/roxx-bce-technoriti)) — Tech fest portal with 26 competitions, four-step registration, UPI verification, QR passes, multi-checkpoint attendance scanning, and MFA-protected role-based admin access.
 
+## Features
+
+- **Interactive hero & scroll descent** — Draggable yo-yo spring physics, scroll-driven character descent, SVG flight-path experience timeline, and a footer Dino runner game.
+- **Native UI enhancements** — Zero-dependency `⌘K` / `Ctrl+K` quick navigation palette, right-edge `scaleY` scroll progress rail (hidden under `prefers-reduced-motion`), one-click copy-email button, and a print-friendly [`/resume`](app/resume/page.tsx) page sourced directly from [`content/portfolio.ts`](content/portfolio.ts).
+- **Project postcard dialogs** — Accessible native `<dialog>` previews with full feature lists plus Live and Source links.
+- **SEO & platform files** — Native Next.js routes for [`/robots.txt`](app/robots.ts), [`/sitemap.xml`](app/sitemap.ts), [`/manifest.webmanifest`](app/manifest.ts), static [`/llms.txt`](public/llms.txt), and a `1200×630` OpenGraph/Twitter preview ([`public/og.png`](public/og.png)).
+
 ## Tech Stack
 
-Built with Next.js, React, TypeScript, CSS, and GSAP. No database or environment variables required.
+Built with Next.js 16 (Turbopack), React 19, TypeScript, vanilla CSS, and GSAP — zero database, zero Tailwind, zero extra runtime libraries.
 
 ## Run Locally
 
@@ -45,6 +52,10 @@ npm run typecheck
 npm run build
 ```
 
-## Notes
+## Deploy (Vercel)
 
-- Indexing is currently set to `noindex, nofollow` in [`app/layout.tsx`](app/layout.tsx) and [`next.config.ts`](next.config.ts), along with the `/portfolio` → `/` redirect.
+Import [`RoxxSujal7/roxx_skyfolio`](https://github.com/RoxxSujal7/roxx_skyfolio) into Vercel using the default Next.js preset. Before going public:
+
+1. Set `NEXT_PUBLIC_SITE_URL` in your Vercel environment variables (defaults to `https://roxx-skyfolio.vercel.app` in [`content/portfolio.ts`](content/portfolio.ts)).
+2. Swap in your own character artwork in `public/images/character-*.webp` (recalibrating coordinates in [`components/descent/fall-artwork.ts`](components/descent/fall-artwork.ts) if silhouettes change).
+3. Switch `noindex, nofollow` to `index, follow` in [`app/layout.tsx`](app/layout.tsx) and update `X-Robots-Tag` in [`next.config.ts`](next.config.ts). The `/portfolio` → `/` permanent redirect stays configured in [`next.config.ts`](next.config.ts).
