@@ -82,7 +82,7 @@ export const projects: readonly Project[] = [
     id: "technoriti-27",
     name: "TECHNORITI '27",
     category: "Tech Fest Portal",
-    role: "Owner & Main Developer, with one contributor (in progress)",
+    role: "Owner & Sole Developer (in progress): frontend, API and database",
     color: "accent",
     description: "A tech fest portal for registration, payments and event-day check-in.",
     features: [
@@ -109,9 +109,9 @@ export const projects: readonly Project[] = [
 export const experience = [
   {
     period: "Nov 2026 – Present",
-    title: "Owner & Main Developer",
+    title: "Owner & Sole Developer",
     place: "TECHNORITI '27, Bhagalpur College of Engineering",
-    detail: "Building registration, payment verification and QR check-in for the February 2027 fest, with one contributor",
+    detail: "Independently designing and building registration, payment verification and QR check-in for the February 2027 fest",
     skills: ["React", "TypeScript", "Supabase"],
   },
   {

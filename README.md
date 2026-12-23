@@ -18,7 +18,7 @@ Interactive diagram: [`docs/architecture.html`](docs/architecture.html) · Sourc
 
 - **[Ambedkar Archive](https://ambedkar-archive.vercel.app/)** ([Source](https://github.com/RoxxSujal7/brsih2026)) — Sole Developer. Independently designed and built the frontend, Node.js/Express API, MongoDB database, Gemini AI research assistant, and English, Hindi, and Marathi voice interface.
 - **[UDAAN 2026](https://roxx-udaan-bce.pages.dev/)** ([Source](https://github.com/RoxxSujal7/roxx-udaan-bce)) — Sole Developer. Independently designed and built the fest website, React islands, Cloudflare Pages Functions API, Supabase database, six-step registration, championship results, gallery, archive, and admin dashboard.
-- **[TECHNORITI '27](https://technoritibce.in/)** ([Source](https://github.com/RoxxSujal7/roxx-bce-technoriti)) — Owner & Main Developer, with one contributor (in progress). Tech fest portal with 26 competitions, four-step registration, UPI verification, QR passes, multi-checkpoint attendance scanning, and MFA-protected role-based admin access.
+- **[TECHNORITI '27](https://technoritibce.in/)** ([Source](https://github.com/RoxxSujal7/roxx-bce-technoriti)) — Owner & Sole Developer (in progress). Independently designing and building the React/TypeScript frontend, Supabase database, and 15 Edge Functions for 26 competitions, four-step registration, UPI verification, QR passes, multi-checkpoint attendance scanning, and MFA-protected role-based admin access.
 
 ## Features
 
