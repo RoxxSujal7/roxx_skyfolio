@@ -9,6 +9,8 @@ export type Project = {
   links: readonly { label: string; href: string }[];
 };
 
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://roxx-skyfolio.vercel.app";
+
 export const profile = {
   name: "Sujal Kumar",
   email: "sujalsah9@gmail.com",

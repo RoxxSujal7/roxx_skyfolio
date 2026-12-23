@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { experience, profile, projects } from "../../content/portfolio";
+import { PrintResumeButton } from "./print-button";
+
+export const metadata: Metadata = {
+  title: `Resume — ${profile.name}`,
+  robots: { index: false, follow: false },
+};
+
+export default function ResumePage() {
+  return (
+    <main className="resume-page">
+      <div className="resume-toolbar">
+        <Link href="/" className="resume-back">← Portfolio</Link>
+        <PrintResumeButton />
+      </div>
+
+      <article className="resume-sheet">
+        <header className="resume-header">
+          <h1>{profile.name}</h1>
+          <p className="resume-role">Full-Stack &amp; AI Developer</p>
+          <p className="resume-contact">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            {" · "}
+            <a href={profile.github} target="_blank" rel="noreferrer">github.com/RoxxSujal7</a>
+            {" · "}
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">linkedin.com/in/sujalroxx7</a>
+          </p>
+        </header>
+
+        <section>
+          <h2>Experience</h2>
+          {experience.map((item) => (
+            <div className="resume-item" key={item.place}>
+              <div className="resume-row">
+                <h3>{item.title} — {item.place}</h3>
+                <span>{item.period}</span>
+              </div>
+              <p>{item.detail}</p>
+              <p className="resume-meta">{item.skills.join(" · ")}</p>
+            </div>
+          ))}
+        </section>
+
+        <section>
+          <h2>Selected Projects</h2>
+          {projects.map((project) => (
+            <div className="resume-item" key={project.id}>
+              <div className="resume-row">
+                <h3>{project.name}</h3>
+                <span>{project.category}</span>
+              </div>
+              <p>{project.description}</p>
+              {project.features?.length ? (
+                <ul>
+                  {project.features.map((f) => <li key={f}>{f}</li>)}
+                </ul>
+              ) : null}
+              <p className="resume-meta">
+                {project.links.map((l) => l.href).join(" · ")}
+              </p>
+            </div>
+          ))}
+        </section>
+      </article>
+    </main>
+  );
+}

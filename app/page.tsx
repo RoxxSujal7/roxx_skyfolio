@@ -3,7 +3,9 @@ import { ContactFooter } from "../components/contact/contact-footer";
 import { FallingCharacter } from "../components/descent/falling-character";
 import { ExperienceRoute } from "../components/experience/experience-route";
 import { HeroSection } from "../components/hero/hero-section";
+import { CommandPalette } from "../components/shared/command-palette";
 import { Icon } from "../components/shared/icon";
+import { ScrollProgressRail } from "../components/shared/scroll-progress";
 import { TextReveals } from "../components/shared/text-reveals";
 import { WorkSection } from "../components/work/work-section";
 import { profile } from "../content/portfolio";
@@ -18,6 +20,7 @@ export default function Home() {
           <a href="#about">About</a>
           <a href="#work">Work</a>
           <a href="#contact">Contact</a>
+          <CommandPalette />
         </nav>
       </header>
 
@@ -40,6 +43,7 @@ export default function Home() {
 
       <ContactFooter />
       <FallingCharacter />
+      <ScrollProgressRail />
       <TextReveals />
     </>
   );

@@ -2,6 +2,7 @@ import { profile } from "../../content/portfolio";
 import { Icon } from "../shared/icon";
 import { SectionTitle } from "../shared/section-title";
 import { BackToTop } from "./back-to-top";
+import { CopyEmailButton } from "./copy-email";
 import { DinoRunner } from "./dino-runner";
 
 export function ContactFooter() {
@@ -26,7 +27,10 @@ export function ContactFooter() {
           </svg>
         </div>
         <div className="footer-end">
-          <a href={`mailto:${profile.email}`}>{profile.email} <Icon name="diagonal" /></a>
+          <span className="footer-email-row">
+            <a href={`mailto:${profile.email}`}>{profile.email} <Icon name="diagonal" /></a>
+            <CopyEmailButton email={profile.email} />
+          </span>
           <div className="footer-socials">
             <a href={profile.github} target="_blank" rel="noreferrer">GitHub <Icon name="diagonal" /></a>
             <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn <Icon name="diagonal" /></a>

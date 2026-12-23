@@ -1,0 +1,244 @@
+/* Native lightweight UI enhancements: scroll rail, copy-email, Cmd+K palette, /resume. */
+
+/* Right-edge scroll altitude rail */
+.scroll-rail {
+  position: fixed;
+  z-index: 7;
+  top: 22vh;
+  right: 12px;
+  width: 2px;
+  height: 56vh;
+  border-radius: 999px;
+  background: #18364f1f;
+  pointer-events: none;
+}
+.scroll-rail-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ink);
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+@media (max-width: 760px) {
+  .scroll-rail { right: 5px; }
+  .footer-end > .footer-email-row:first-child { grid-column: 1 / -1; }
+}
+
+/* Copy email inline control */
+.footer-email-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.copy-email-btn {
+  min-height: 30px;
+  padding: 2px 10px;
+  border: 1px solid #6b6b6b;
+  border-radius: 999px;
+  background: transparent;
+  color: #e6e6e6;
+  font: 600 11px/1.2 var(--mono);
+  letter-spacing: .04em;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+.copy-email-btn:hover {
+  background: #fff;
+  color: var(--ink);
+  border-color: #fff;
+}
+@media (pointer: coarse) {
+  .copy-email-btn { min-height: 36px; padding-inline: 12px; }
+}
+
+/* Cmd+K quick navigation trigger & native dialog */
+.cmd-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  margin-inline-start: 4px;
+  padding: 0 9px;
+  border: 1px solid #476c8a38;
+  border-radius: 999px;
+  background: #fff9;
+  color: #18364f;
+  font: 600 11px/1 var(--mono);
+  transition: background-color .18s ease, color .18s ease;
+}
+.cmd-trigger:hover { background: #fff; color: var(--ink); }
+.cmd-trigger kbd { font: inherit; }
+@media (max-width: 480px) {
+  .cmd-trigger { display: none; }
+}
+
+.cmd-dialog {
+  position: fixed;
+  inset: 14vh auto auto 50%;
+  transform: translateX(-50%);
+  width: min(520px, calc(100% - 32px));
+  max-height: 70dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #c5d4e2;
+  border-radius: 14px;
+  background: #fffdf8;
+  color: var(--ink);
+  box-shadow: 0 24px 64px #09233e38;
+}
+.cmd-dialog::backdrop {
+  background: #152d4588;
+  backdrop-filter: blur(4px);
+}
+.cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid #dde6ee;
+}
+.cmd-head input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 500 15px/1.4 "Instrument Sans", Arial, sans-serif;
+  outline: none;
+}
+.cmd-close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d4dfe8;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+.cmd-close:hover { background: #eef3f7; }
+.cmd-list {
+  max-height: calc(70dvh - 60px);
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  list-style: none;
+}
+.cmd-list a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.cmd-list a:hover,
+.cmd-list a:focus-visible {
+  background: #e9f2fb;
+  outline: none;
+}
+.cmd-group {
+  color: #5b7285;
+  font: 600 11px/1 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+.cmd-empty {
+  padding: 18px 12px;
+  color: var(--muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Print-friendly /resume page */
+.resume-page {
+  min-height: 100dvh;
+  padding: clamp(20px, 4vw, 48px) 16px;
+  background: #f5f7f9;
+  color: var(--ink);
+}
+.resume-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 820px;
+  margin: 0 auto 20px;
+}
+.resume-back {
+  font-size: 14px;
+  font-weight: 600;
+}
+.resume-back:hover { text-decoration: underline; text-underline-offset: .2em; }
+.resume-print-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.resume-print-btn:hover { opacity: .88; }
+.resume-sheet {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 56px);
+  border: 1px solid #d9e1e8;
+  border-radius: 12px;
+  background: #fff;
+}
+.resume-header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid #d9e1e8;
+  margin-bottom: 24px;
+}
+.resume-header h1 {
+  font: 400 clamp(28px, 4vw, 40px)/1.05 var(--display);
+  letter-spacing: -.04em;
+}
+.resume-role {
+  margin-top: 6px;
+  font-weight: 600;
+  color: #2f4556;
+}
+.resume-contact {
+  margin-top: 8px;
+  font: 13px/1.5 var(--mono);
+  color: var(--muted);
+}
+.resume-contact a:hover { text-decoration: underline; }
+.resume-sheet section + section { margin-top: 28px; }
+.resume-sheet h2 {
+  margin-bottom: 14px;
+  font: 700 12px/1 var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.resume-item + .resume-item { margin-top: 18px; }
+.resume-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+.resume-row h3 { font-size: 16px; font-weight: 700; }
+.resume-row span {
+  font: 600 12px/1.2 var(--mono);
+  color: var(--muted);
+}
+.resume-item p { margin-top: 4px; color: #2f4556; font-size: 14px; line-height: 1.5; }
+.resume-item ul { margin-top: 6px; padding-inline-start: 18px; color: #2f4556; font-size: 13.5px; line-height: 1.45; }
+.resume-meta { font: 500 12px/1.4 var(--mono); color: var(--muted) !important; }
+
+@media print {
+  .resume-page { padding: 0; background: #fff; }
+  .resume-toolbar { display: none; }
+  .resume-sheet { border: 0; padding: 0; max-width: none; }
+}
