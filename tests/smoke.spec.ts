@@ -144,7 +144,7 @@ test("sitemap includes case studies and all internal links resolve", async ({ re
 test("security headers, Person JSON-LD, and 404 page", async ({ page, request }) => {
   const res = await request.get("/");
   const headers = res.headers();
-  expect(headers["x-robots-tag"]).toBe("noindex, nofollow");
+  expect(headers["x-robots-tag"]).toBeUndefined();
   expect(headers["x-content-type-options"]).toBe("nosniff");
   expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
   expect(headers["x-frame-options"]).toBe("DENY");

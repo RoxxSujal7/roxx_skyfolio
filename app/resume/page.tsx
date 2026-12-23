@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     description: resumeDescription,
     url: "/resume",
   },
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
 };
 
 export default function ResumePage() {
