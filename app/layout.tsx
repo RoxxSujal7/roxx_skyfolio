@@ -22,11 +22,13 @@ export const metadata: Metadata = {
     description,
     url: "/",
     siteName: "Sujal Kumar | Portfolio",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Sujal Kumar — Full-Stack & AI Developer" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Sujal Kumar | Portfolio",
     description,
+    images: ["/og.png"],
   },
   robots: { index: false, follow: false },
 };

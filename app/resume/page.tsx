@@ -34,9 +34,10 @@ export default function ResumePage() {
           {experience.map((item) => (
             <div className="resume-item" key={item.place}>
               <div className="resume-row">
-                <h3>{item.title} — {item.place}</h3>
+                <h3>{item.title}</h3>
                 <span>{item.period}</span>
               </div>
+              <p className="resume-place">{item.place}</p>
               <p>{item.detail}</p>
               <p className="resume-meta">{item.skills.join(" · ")}</p>
             </div>

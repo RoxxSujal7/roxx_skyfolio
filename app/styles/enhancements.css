@@ -25,6 +25,9 @@
   .scroll-rail { right: 5px; }
   .footer-end > .footer-email-row:first-child { grid-column: 1 / -1; }
 }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-rail { display: none; }
+}
 
 /* Copy email inline control */
 .footer-email-row {
@@ -229,6 +232,7 @@
   gap: 8px 16px;
 }
 .resume-row h3 { font-size: 16px; font-weight: 700; }
+.resume-place { margin-top: 2px; font-weight: 600; color: #18364f !important; }
 .resume-row span {
   font: 600 12px/1.2 var(--mono);
   color: var(--muted);
