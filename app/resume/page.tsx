@@ -4,8 +4,18 @@ import { Fragment } from "react";
 import { experience, profile, projects } from "../../content/portfolio";
 import { PrintResumeButton } from "./print-button";
 
+const resumeDescription = `Resume of ${profile.name} — Full-Stack & AI Developer. Experience and selected projects.`;
+
 export const metadata: Metadata = {
   title: `Resume — ${profile.name}`,
+  description: resumeDescription,
+  alternates: { canonical: "/resume" },
+  openGraph: {
+    type: "website",
+    title: `Resume — ${profile.name}`,
+    description: resumeDescription,
+    url: "/resume",
+  },
   robots: { index: false, follow: false },
 };
 

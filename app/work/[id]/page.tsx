@@ -20,9 +20,20 @@ export async function generateMetadata({
   const project = projects.find((p) => p.id === id && p.caseStudy);
   if (!project) return {};
 
+  const path = `/work/${project.id}`;
+  const title = `${project.name} — Case Study | Sujal Kumar`;
+  const description = project.caseStudy!.overview;
+
   return {
-    title: `${project.name} — Case Study | Sujal Kumar`,
-    description: project.caseStudy!.overview,
+    title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: path,
+    },
     robots: { index: false, follow: false },
   };
 }

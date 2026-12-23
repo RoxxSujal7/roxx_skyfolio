@@ -140,3 +140,25 @@ test("sitemap includes case studies and all internal links resolve", async ({ re
     expect(check.status()).toBe(200);
   }
 });
+
+test("security headers, Person JSON-LD, and 404 page", async ({ page, request }) => {
+  const res = await request.get("/");
+  const headers = res.headers();
+  expect(headers["x-robots-tag"]).toBe("noindex, nofollow");
+  expect(headers["x-content-type-options"]).toBe("nosniff");
+  expect(headers["referrer-policy"]).toBe("strict-origin-when-cross-origin");
+  expect(headers["x-frame-options"]).toBe("DENY");
+
+  await page.goto("/");
+  const raw = await page.locator('script[type="application/ld+json"]').textContent();
+  expect(JSON.parse(raw ?? "{}")).toMatchObject({ "@type": "Person", name: "Sujal Kumar" });
+
+  for (const vp of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
+    await page.setViewportSize(vp);
+    const nf = await page.goto("/this-route-does-not-exist");
+    expect(nf?.status()).toBe(404);
+    await expect(page.locator('[data-testid="not-found-page"]')).toBeVisible();
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+  }
+});

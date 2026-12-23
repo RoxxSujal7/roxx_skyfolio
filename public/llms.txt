@@ -5,6 +5,8 @@
 - Email: sujalsah9@gmail.com
 - GitHub: https://github.com/RoxxSujal7
 - LinkedIn: https://www.linkedin.com/in/sujalroxx7/
+- Resume: /resume
+- Case Studies: /work/ambedkar-archive, /work/udaan-2026, /work/technoriti-27
 
 ## Projects
 
